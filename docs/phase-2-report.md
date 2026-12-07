@@ -4,6 +4,8 @@ Date: 2026-12-07, Asia/Calcutta. Owner authorized Phase 2 after reviewing the Ph
 
 GitHub baseline: [0e40bcf](https://github.com/Bebin-Tech/Enterprise-ERP/commit/0e40bcf7ab8b7118849c38e540c10d9395d1ebcb). The first Linux CI run passed all 14 implemented backend tests but returned failure for the reserved empty Domain test project. Its `IsTestProject` is now false until real domain tests are added; this prevents counting an empty test assembly as a test suite and removes the platform-dependent empty-suite exit status. Future phases must be committed and pushed before the next starts, as recorded in AGENTS.md.
 
+The next Linux run passed the backend checks and exposed the Windows-only `npm.cmd` executable name in Verify.ps1. Verification now selects `npm.cmd` on Windows and `npm` on Linux; documented Windows commands remain valid.
+
 ## Working functionality
 
 - Six .NET backend projects and four test-project foundations in `BebinEnterprise.slnx`, with enforced dependency boundaries, exact SDK/NuGet versions and project locks.

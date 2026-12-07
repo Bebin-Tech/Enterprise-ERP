@@ -1,4 +1,5 @@
 $ErrorActionPreference = 'Stop'
+$npmExecutable = if (Get-Command npm.cmd -ErrorAction SilentlyContinue) { 'npm.cmd' } else { 'npm' }
 . "$PSScriptRoot/Use-LocalEnvironment.ps1"
 Push-Location $repositoryRoot
 try {
@@ -10,10 +11,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Backend tests failed.' }
     Push-Location src/frontend
     try {
-        npm.cmd ci --no-fund
+        & $npmExecutable ci --no-fund
         if ($LASTEXITCODE -ne 0) { throw 'Frontend restore failed.' }
         foreach ($check in @('lint', 'build', 'test', 'test:e2e')) {
-            npm.cmd run $check
+            & $npmExecutable run $check
             if ($LASTEXITCODE -ne 0) { throw "Frontend $check failed." }
         }
     } finally { Pop-Location }
