@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../BebinEnterprise.Shared/BebinEnterprise.Shared.csproj" />
+  </ItemGroup>
+</Project>

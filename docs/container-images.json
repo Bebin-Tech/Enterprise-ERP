@@ -1,0 +1,6 @@
+{
+  "mcr.microsoft.com/dotnet/sdk:11.0.100": "sha256:df45bb838cf806ad4436aac1bf2246187824dd6b87c7c6d08b35238a33a57112",
+  "mcr.microsoft.com/dotnet/aspnet:11.0.0": "sha256:529e320c926237e4e65460db697c580d8f83c0c573bb340e6846a7e8d46cb8bf",
+  "node:24.15.0-alpine": "sha256:d1b3b4da11eefd5941e7f0b9cf17783fc99d9c6fc34884a665f40a06dbdfc94f",
+  "nginx:stable-alpine": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+}

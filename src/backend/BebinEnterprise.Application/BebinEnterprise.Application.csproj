@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../BebinEnterprise.Domain/BebinEnterprise.Domain.csproj" />
+    <ProjectReference Include="../BebinEnterprise.Shared/BebinEnterprise.Shared.csproj" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+  </ItemGroup>
+</Project>

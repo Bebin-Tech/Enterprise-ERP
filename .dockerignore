@@ -1,0 +1,14 @@
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/TestResults
+**/test-results
+**/playwright-report
+.cache
+.tools
+.git
+.env
+.env.*
+!.env.example
+**/*.log

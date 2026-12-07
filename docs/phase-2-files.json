@@ -1,0 +1,409 @@
+{
+  "phase": 2,
+  "files": [
+    {
+      "path": ".dockerignore",
+      "change": "created"
+    },
+    {
+      "path": ".editorconfig",
+      "change": "created"
+    },
+    {
+      "path": ".env.example",
+      "change": "created"
+    },
+    {
+      "path": ".gitattributes",
+      "change": "created"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "change": "created"
+    },
+    {
+      "path": ".gitignore",
+      "change": "created"
+    },
+    {
+      "path": ".prettierrc.json",
+      "change": "created"
+    },
+    {
+      "path": "AGENTS.md",
+      "change": "created"
+    },
+    {
+      "path": "BebinEnterprise.slnx",
+      "change": "created"
+    },
+    {
+      "path": "Directory.Build.props",
+      "change": "created"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "change": "created"
+    },
+    {
+      "path": "NuGet.Config",
+      "change": "created"
+    },
+    {
+      "path": "README.md",
+      "change": "modified"
+    },
+    {
+      "path": "compose.app.yaml",
+      "change": "created"
+    },
+    {
+      "path": "compose.yaml",
+      "change": "created"
+    },
+    {
+      "path": "deploy/docker/backend.Dockerfile",
+      "change": "created"
+    },
+    {
+      "path": "deploy/docker/frontend.Dockerfile",
+      "change": "created"
+    },
+    {
+      "path": "deploy/docker/nginx.conf",
+      "change": "created"
+    },
+    {
+      "path": "docs/api-contracts.md",
+      "change": "modified"
+    },
+    {
+      "path": "docs/architecture.md",
+      "change": "retained"
+    },
+    {
+      "path": "docs/ci-actions.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/container-images.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/database-schema.md",
+      "change": "modified"
+    },
+    {
+      "path": "docs/dependency-resolution.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/development-plan.md",
+      "change": "modified"
+    },
+    {
+      "path": "docs/folder-structure.md",
+      "change": "modified"
+    },
+    {
+      "path": "docs/identity-and-permissions.md",
+      "change": "retained"
+    },
+    {
+      "path": "docs/implemented-versions.md",
+      "change": "created"
+    },
+    {
+      "path": "docs/phase-2-files.json",
+      "change": "created"
+    },
+    {
+      "path": "docs/phase-2-report.md",
+      "change": "created"
+    },
+    {
+      "path": "docs/security-and-operations.md",
+      "change": "modified"
+    },
+    {
+      "path": "docs/structure.json",
+      "change": "retained"
+    },
+    {
+      "path": "docs/technology-baseline.md",
+      "change": "modified"
+    },
+    {
+      "path": "dotnet-tools.json",
+      "change": "created"
+    },
+    {
+      "path": "global.json",
+      "change": "created"
+    },
+    {
+      "path": "scripts/development/Initialize-Local.ps1",
+      "change": "created"
+    },
+    {
+      "path": "scripts/development/Start-Api.ps1",
+      "change": "created"
+    },
+    {
+      "path": "scripts/development/Use-LocalEnvironment.ps1",
+      "change": "created"
+    },
+    {
+      "path": "scripts/development/Verify.ps1",
+      "change": "created"
+    },
+    {
+      "path": "scripts/development/document-versions.mjs",
+      "change": "created"
+    },
+    {
+      "path": "scripts/development/inspect-repository.mjs",
+      "change": "created"
+    },
+    {
+      "path": "scripts/development/resolve-versions.mjs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.API/BebinEnterprise.API.csproj",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.API/Middleware/ApiExceptionHandler.cs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.API/Program.cs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.API/appsettings.json",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.API/packages.lock.json",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Application/Abstractions/IDatabaseReadiness.cs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Application/BebinEnterprise.Application.csproj",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Application/Contracts/ReadinessOptions.cs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Application/Contracts/SystemStatus.cs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Application/packages.lock.json",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Domain/BebinEnterprise.Domain.csproj",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Domain/packages.lock.json",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Infrastructure/BebinEnterprise.Infrastructure.csproj",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Infrastructure/DependencyInjection.cs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Infrastructure/Persistence/DatabaseReadiness.cs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Infrastructure/Persistence/EnterpriseDbContext.cs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Infrastructure/Persistence/EnterpriseDbContextFactory.cs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Infrastructure/Persistence/InstallationRecord.cs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Infrastructure/Persistence/Migrations/20261207144133_InitialInfrastructure.Designer.cs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Infrastructure/Persistence/Migrations/20261207144133_InitialInfrastructure.cs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Infrastructure/Persistence/Migrations/EnterpriseDbContextModelSnapshot.cs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Infrastructure/packages.lock.json",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Shared/BebinEnterprise.Shared.csproj",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Shared/packages.lock.json",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Worker/BebinEnterprise.Worker.csproj",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Worker/Program.cs",
+      "change": "created"
+    },
+    {
+      "path": "src/backend/BebinEnterprise.Worker/packages.lock.json",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/.node-version",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/.npmrc",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/e2e/workspace.spec.ts",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/eslint.config.js",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/index.html",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/package-lock.json",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/package.json",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/playwright.config.ts",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/src/app/layouts/WorkspaceLayout.tsx",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/src/app/router/router.tsx",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/src/features/settings/api/system-status.test.ts",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/src/features/settings/api/system-status.ts",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/src/features/settings/pages/SystemStatusPage.test.tsx",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/src/features/settings/pages/SystemStatusPage.tsx",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/src/lib/http/client.ts",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/src/main.tsx",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/src/styles/index.css",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/src/test/setup.ts",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/tsconfig.json",
+      "change": "created"
+    },
+    {
+      "path": "src/frontend/vite.config.ts",
+      "change": "created"
+    },
+    {
+      "path": "tests/backend/BebinEnterprise.Application.Tests/BebinEnterprise.Application.Tests.csproj",
+      "change": "created"
+    },
+    {
+      "path": "tests/backend/BebinEnterprise.Application.Tests/ReadinessOptionsTests.cs",
+      "change": "created"
+    },
+    {
+      "path": "tests/backend/BebinEnterprise.Application.Tests/packages.lock.json",
+      "change": "created"
+    },
+    {
+      "path": "tests/backend/BebinEnterprise.ArchitectureTests/BebinEnterprise.ArchitectureTests.csproj",
+      "change": "created"
+    },
+    {
+      "path": "tests/backend/BebinEnterprise.ArchitectureTests/DependencyBoundaryTests.cs",
+      "change": "created"
+    },
+    {
+      "path": "tests/backend/BebinEnterprise.ArchitectureTests/packages.lock.json",
+      "change": "created"
+    },
+    {
+      "path": "tests/backend/BebinEnterprise.Domain.Tests/BebinEnterprise.Domain.Tests.csproj",
+      "change": "created"
+    },
+    {
+      "path": "tests/backend/BebinEnterprise.Domain.Tests/packages.lock.json",
+      "change": "created"
+    },
+    {
+      "path": "tests/backend/BebinEnterprise.IntegrationTests/ApiFoundationTests.cs",
+      "change": "created"
+    },
+    {
+      "path": "tests/backend/BebinEnterprise.IntegrationTests/BebinEnterprise.IntegrationTests.csproj",
+      "change": "created"
+    },
+    {
+      "path": "tests/backend/BebinEnterprise.IntegrationTests/SqlMigrationTests.cs",
+      "change": "created"
+    },
+    {
+      "path": "tests/backend/BebinEnterprise.IntegrationTests/packages.lock.json",
+      "change": "created"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Local full-container application. Production requires TLS, vault secrets and private SQL.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deploy/docker/backend.Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__SqlServer: Server=sqlserver;Database=BebinEnterprise;User Id=bebin_app;Password=${BEBIN_APP_PASSWORD:?Initialize local environment};Encrypt=True;TrustServerCertificate=True;Connect Timeout=5
+    depends_on:
+      sqlserver: { condition: service_healthy }
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+  web:
+    build:
+      context: .
+      dockerfile: deploy/docker/frontend.Dockerfile
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [api]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]

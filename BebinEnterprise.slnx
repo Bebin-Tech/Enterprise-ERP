@@ -1,0 +1,12 @@
+<Solution>
+  <Project Path="src/backend/BebinEnterprise.API/BebinEnterprise.API.csproj" />
+  <Project Path="src/backend/BebinEnterprise.Application/BebinEnterprise.Application.csproj" />
+  <Project Path="src/backend/BebinEnterprise.Domain/BebinEnterprise.Domain.csproj" />
+  <Project Path="src/backend/BebinEnterprise.Infrastructure/BebinEnterprise.Infrastructure.csproj" />
+  <Project Path="src/backend/BebinEnterprise.Shared/BebinEnterprise.Shared.csproj" />
+  <Project Path="src/backend/BebinEnterprise.Worker/BebinEnterprise.Worker.csproj" />
+  <Project Path="tests/backend/BebinEnterprise.Application.Tests/BebinEnterprise.Application.Tests.csproj" />
+  <Project Path="tests/backend/BebinEnterprise.ArchitectureTests/BebinEnterprise.ArchitectureTests.csproj" />
+  <Project Path="tests/backend/BebinEnterprise.Domain.Tests/BebinEnterprise.Domain.Tests.csproj" />
+  <Project Path="tests/backend/BebinEnterprise.IntegrationTests/BebinEnterprise.IntegrationTests.csproj" />
+</Solution>
