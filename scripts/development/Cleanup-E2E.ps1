@@ -8,7 +8,14 @@ if ($databaseName -notmatch '^BebinEnterprise_E2E_[a-f0-9]{32}$') { throw 'Refus
 if ($state.processId) {
     $apiProcess = Get-Process -Id $state.processId -ErrorAction SilentlyContinue
     if ($apiProcess) {
-        if ($apiProcess.ProcessName -ne 'dotnet' -or $apiProcess.StartTime.ToUniversalTime().Ticks -ne $state.processStartTicks) { throw 'Refusing to stop a process not owned by this browser fixture.' }
+        if ($IsLinux) {
+            $commandParts = [System.IO.File]::ReadAllText("/proc/$($apiProcess.Id)/cmdline").Split([char]0)
+            $environmentParts = [System.IO.File]::ReadAllText("/proc/$($apiProcess.Id)/environ").Split([char]0)
+            $owned = $state.instanceId -match '^[a-f0-9]{32}$' -and $commandParts -contains 'src/backend/BebinEnterprise.API/bin/Debug/net11.0/BebinEnterprise.API.dll' -and $environmentParts -contains "BEBIN_E2E_INSTANCE=$($state.instanceId)" -and $environmentParts -contains "BEBIN_DATABASE=$databaseName"
+        } else {
+            $owned = $apiProcess.ProcessName -eq 'dotnet' -and $apiProcess.StartTime.ToUniversalTime().Ticks -eq $state.processStartTicks
+        }
+        if (-not $owned) { throw 'Refusing to stop a process not owned by this browser fixture.' }
         Stop-Process -Id $apiProcess.Id
         $apiProcess.WaitForExit()
     }

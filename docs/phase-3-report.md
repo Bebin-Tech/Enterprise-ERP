@@ -43,6 +43,7 @@ The browser fixture creates a uniquely named SQL database, bootstraps only its i
 - Added trusted HTTPS scheme forwarding after browser testing caught the antiforgery secure-cookie check behind the local proxy; no trust-all header bypass was introduced.
 - Corrected the MFA enrollment stamp transition, reset-token reuse response, frontend lazy-route exports, mobile button typography and semantic dropdown test selector.
 - Made custom grant changes and membership version invalidation one tenant transaction through a limited procedure. Added cookie-based logout so access-token expiry does not prevent server revocation/cookie cleanup.
+- The first Phase 3 GitHub Linux run passed all 40 application checks, then its cleanup guard rejected the fixture process because process-name/start-time representation differs across platforms. Linux cleanup now validates the exact API command plus an inherited per-run nonce and generated database name from that specific PID's environment. Windows keeps the validated process/start-time check. The ownership guard is not bypassed.
 
 ## Run commands
 
