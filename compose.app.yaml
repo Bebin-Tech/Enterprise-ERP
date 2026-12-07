@@ -7,6 +7,22 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__SqlServer: Server=sqlserver;Database=BebinEnterprise;User Id=bebin_app;Password=${BEBIN_APP_PASSWORD:?Initialize local environment};Encrypt=True;TrustServerCertificate=True;Connect Timeout=5
+      ConnectionStrings__Control: Server=sqlserver;Database=BebinEnterprise;User Id=bebin_control;Password=${BEBIN_CONTROL_PASSWORD:?Initialize authentication};Encrypt=True;TrustServerCertificate=True;Connect Timeout=5
+      Auth__SigningKeyPath: /keys/jwt-private.pem
+      Auth__CertificatePath: /certs/localhost.pfx
+      Auth__CertificatePassword: ${BEBIN_CERT_PASSWORD:?Initialize authentication}
+      Auth__DataProtectionPath: /data-protection
+      Auth__PublicOrigin: https://127.0.0.1:8443
+      Auth__AllowedOrigins__0: https://127.0.0.1:8443
+      Auth__AllowedOrigins__1: https://127.0.0.1:5173
+      Auth__SmtpHost: mailpit
+      Auth__SmtpPort: "1025"
+      Auth__SmtpTls: "false"
+      Auth__TrustedProxyNetwork: ${BEBIN_PROXY_NETWORK:?Run local initializer to identify the trusted Docker network}
+    volumes:
+      - ./.cache/auth:/keys:ro
+      - ./.cache/devcert:/certs:ro
+      - ./.cache/data-protection:/data-protection
     depends_on:
       sqlserver: { condition: service_healthy }
     read_only: true
@@ -17,7 +33,9 @@ services:
     build:
       context: .
       dockerfile: deploy/docker/frontend.Dockerfile
-    ports: ["127.0.0.1:8080:8080"]
+    ports: ["127.0.0.1:8080:8080", "127.0.0.1:8443:8443"]
+    volumes:
+      - ./.cache/devcert:/certs:ro
     depends_on: [api]
     read_only: true
     tmpfs: ["/tmp"]

@@ -1,5 +1,149 @@
 @import 'tailwindcss';
 
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 52px 20px;
+  background: #f5f7fa;
+}
+.auth-brand {
+  color: #172e4b;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-decoration: none;
+  font-size: 22px;
+}
+.auth-brand span {
+  font-weight: 400;
+  font-size: 13px;
+}
+.auth-card {
+  width: 100%;
+  max-width: 490px;
+  background: white;
+  border: 1px solid #e2e7ef;
+  border-radius: 14px;
+  padding: 34px;
+  box-shadow: 0 8px 35px #14294408;
+}
+.auth-card h1 {
+  font-size: 26px;
+}
+.auth-card form,
+.details-panel form {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+.auth-card label,
+.details-panel label {
+  display: grid;
+  gap: 7px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 550;
+  color: #344b68;
+}
+.auth-card input,
+.details-panel input,
+.details-panel select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #cbd5e2;
+  border-radius: 7px;
+  padding: 10px 12px;
+  font: inherit;
+  background: #fff;
+}
+.auth-card input:focus-visible,
+.details-panel input:focus-visible,
+.details-panel select:focus-visible {
+  outline: 2px solid #76b3e6;
+  outline-offset: 2px;
+}
+.auth-card .button-primary {
+  background: #172e4b;
+  color: white;
+  justify-content: center;
+  min-height: 43px;
+  margin-top: 8px;
+}
+.auth-card .button-primary:hover {
+  background: #294966;
+}
+.form-error {
+  color: #a13333;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.form-hint {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #6b7d94;
+}
+.auth-links {
+  flex-wrap: wrap;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 22px;
+  font-size: 12px;
+}
+.auth-page > a:last-child {
+  color: #627891;
+  font-size: 12px;
+}
+.auth-card details {
+  font-size: 12px;
+  color: #526984;
+  margin: 10px 0;
+}
+.auth-card summary {
+  cursor: pointer;
+}
+.account-link {
+  max-width: 42%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #294966;
+  text-underline-offset: 4px;
+}
+.account-list {
+  margin-top: 20px;
+}
+.account-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 0;
+  border-top: 1px solid #edf0f4;
+  font-size: 13px;
+}
+.account-list p {
+  font-size: 11px;
+  color: #71859e;
+  margin: 7px 0 0;
+}
+.details-panel h2 {
+  font-size: 17px;
+  font-weight: 650;
+}
+.mfa-secret {
+  display: block;
+  padding: 14px;
+  background: #f0f4f9;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
 :root {
   font-family: Inter, 'Segoe UI', Arial, sans-serif;
   color: #21334a;
@@ -673,7 +817,7 @@ footer {
     line-height: 1.7;
     max-width: 210px;
   }
-  .button {
+  .status-refresh {
     font-size: 0;
     padding: 10px;
   }

@@ -1,6 +1,6 @@
 # Relational database design
 
-The business schema below remains a logical design; none of its tenant/business tables exists yet. Phase 2 has applied only the separate technical `system.InstallationRecords` table and `system.__EFMigrationsHistory` through `InitialInfrastructure`. Physical business constraints will be encoded in reviewed EF migrations starting in Phase 3. Tables below enumerate the planned normalized model, including supporting tables required to make the requested workflows real.
+The full ERP schema below remains a logical design. Phase 2 introduced technical `system` metadata. Phase 3 implements Identity/control metadata and six RLS-protected tenant security tables, described in [implemented authentication](phase-3-authentication.md). Employee/payroll/inventory/financial tables remain planned. Physical constraints are encoded in reviewed EF migrations; the implemented control-plane authentication graph supersedes the original tenant classification of membership/Identity metadata below.
 
 ## Common types, ownership and constraints
 

@@ -1,6 +1,7 @@
 using BebinEnterprise.Infrastructure.Persistence;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using BebinEnterprise.Infrastructure.Identity;
 
 namespace BebinEnterprise.IntegrationTests;
 
@@ -35,10 +36,11 @@ public sealed class SqlMigrationTests
             .UseSqlServer(connection.ConnectionString, sql => sql.MigrationsHistoryTable("__EFMigrationsHistory", "system")).Options);
         try
         {
+            await using (var control = new ControlDbContext(new DbContextOptionsBuilder<ControlDbContext>().UseSqlServer(connection.ConnectionString, sql => sql.MigrationsHistoryTable("__ControlMigrationsHistory", "control")).Options)) await control.Database.MigrateAsync();
             await database.Database.MigrateAsync();
             await database.Database.MigrateAsync();
             Assert.Empty(await database.Database.GetPendingMigrationsAsync());
-            Assert.Single(await database.Database.GetAppliedMigrationsAsync());
+            Assert.Equal(2, (await database.Database.GetAppliedMigrationsAsync()).Count());
             await using (var transaction = await database.Database.BeginTransactionAsync())
             {
                 database.InstallationRecords.Add(new InstallationRecord { Id = Guid.NewGuid(), Version = "test-only", CreatedAt = DateTime.UtcNow });

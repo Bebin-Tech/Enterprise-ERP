@@ -91,11 +91,28 @@ public sealed class ApiFoundationTests : IClassFixture<WebApplicationFactory<Pro
     }
 
     [Fact]
+    public async Task AuthenticationCommandsHaveTheirOwnDefaultRateLimit()
+    {
+        using var isolated = factory.WithWebHostBuilder(_ => { });
+        using var client = isolated.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+        client.DefaultRequestHeaders.Add("Origin", "https://127.0.0.1:5173");
+        var token = await client.GetFromJsonAsync<AuthFixture.Csrf>("/api/v1/auth/csrf");
+        client.DefaultRequestHeaders.Add("X-CSRF-TOKEN",token!.Token);
+        for(var attempt=0;attempt<20;attempt++)
+        {
+            using var accepted = await client.PostAsJsonAsync("/api/v1/auth/forgot-password", new EmailRequest("unknown-rate-limit@fixture.example"));
+            Assert.Equal(HttpStatusCode.Accepted,accepted.StatusCode);
+        }
+        using var rejected = await client.PostAsJsonAsync("/api/v1/auth/forgot-password",new EmailRequest("unknown-rate-limit@fixture.example"));
+        Assert.Equal(HttpStatusCode.TooManyRequests,rejected.StatusCode);
+    }
+
+    [Fact]
     public async Task OpenApiIsAvailableInDevelopmentOnly()
     {
         using var development = factory.CreateClient();
         Assert.Equal(HttpStatusCode.OK, (await development.GetAsync("/openapi/v1.json")).StatusCode);
-        using var production = factory.WithWebHostBuilder(builder => builder.UseEnvironment("Production"));
+        using var production = factory.WithWebHostBuilder(builder => builder.UseEnvironment("Production").UseSetting("Auth:SmtpTls", "true"));
         using var client = production.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/openapi/v1.json")).StatusCode);
     }

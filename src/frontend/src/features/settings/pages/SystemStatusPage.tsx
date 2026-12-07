@@ -29,7 +29,7 @@ export function SystemStatusPage() {
           <p className="subtitle">A clear view of your workspace’s essential services.</p>
         </div>
         <button
-          className="button"
+          className="button status-refresh"
           onClick={() => void status.refetch()}
           disabled={status.isFetching}
         >

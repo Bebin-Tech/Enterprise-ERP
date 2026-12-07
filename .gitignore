@@ -16,4 +16,8 @@ playwright-report/
 test-results/
 .vs/
 .idea/
+*.pem
+*.key
+*.pfx
+*.p12
 **/appsettings.Local.json

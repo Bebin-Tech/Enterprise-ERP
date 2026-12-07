@@ -1,6 +1,6 @@
 # Technology baseline and version policy
 
-**Phase 2 update:** see [Implemented versions](implemented-versions.md) for exact versions, compatibility decisions, container digests and locks. The original Phase 1 proposal below is retained as a dated snapshot; its statements about missing SDK/dependencies are historical. The SDK was found at `C:\Program Files\dotnet` and is used by the development scripts.
+**Phase 3 update:** see [Implemented versions](implemented-versions.md) for exact versions, Identity/JWT/SMTP additions, compatibility decisions, container digests and locks. The original Phase 1 proposal below is retained as a dated snapshot; its statements about missing SDK/dependencies are historical. The SDK was found at `C:\Program Files\dotnet` and is used by the development scripts.
 
 Recorded 2026-12-07 (Asia/Calcutta). This is a design baseline, not an installed application dependency inventory. No dependency manifest/lock or container image has been created in Phase 1.
 

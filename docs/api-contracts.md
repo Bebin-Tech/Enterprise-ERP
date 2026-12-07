@@ -1,6 +1,6 @@
 # Initial REST API contracts
 
-Business endpoints below remain design contracts. Phase 2 implements only GET `/health/live`, GET `/health/ready`, GET `/api/v1/system/status` and development-only `/openapi/v1.json` plus `/swagger`. System status returns `{ product, version, databaseStatus: "ready" | "unavailable", checkedAt }` with 200/503 and no business data. Authentication and company endpoints are not exposed yet.
+Business endpoints below remain design contracts except where implemented. Phase 3 implements authentication, sessions, MFA, company selection/lifecycle, tenant roles/grants, member invitation/disable and security audit reads; see the exact [implemented endpoint inventory](phase-3-authentication.md). Infrastructure status/health and development-only OpenAPI/Swagger remain available. HR, finance, inventory and other business endpoints are not exposed yet.
 
 Planned business API base path `/api/v1`. All business routes will be authenticated company-scoped unless marked Public, Session or Platform. CompanyId is derived from authentication; there is no generic tenant-override header. Platform routes use a separate token audience and platform policy.
 

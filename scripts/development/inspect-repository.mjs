@@ -1,5 +1,6 @@
 import { readdir, readFile, writeFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const excluded = new Set(['node_modules', 'bin', 'obj', 'dist', '.cache', '.tools', '.git', '.vs', '.idea', 'TestResults', 'test-results', 'playwright-report', 'coverage']);
 const original = new Set(['README.md', 'docs/architecture.md', 'docs/folder-structure.md', 'docs/database-schema.md', 'docs/identity-and-permissions.md', 'docs/api-contracts.md', 'docs/security-and-operations.md', 'docs/development-plan.md', 'docs/technology-baseline.md', 'docs/structure.json']);
@@ -15,9 +16,21 @@ async function walk(directory = '.') {
   return files;
 }
 const files = await walk();
-if (!files.includes('docs/phase-2-files.json')) files.push('docs/phase-2-files.json');
+const phase = process.argv.includes('--phase=2') ? 2 : 3;
+const inventory = `docs/phase-${phase}-files.json`;
+if (!files.includes(inventory)) files.push(inventory);
 files.sort();
-await writeFile('docs/phase-2-files.json', `${JSON.stringify({ phase: 2, files: files.map(file => ({ path: file, change: retained.has(file) ? 'retained' : original.has(file) ? 'modified' : 'created' })) }, null, 2)}\n`);
+let entries;
+if (process.argv.includes('--check-only')) {
+  const recorded=JSON.parse(await readFile(inventory,'utf8')).files.map(entry=>entry.path).sort();
+  if (JSON.stringify(recorded)!==JSON.stringify(files)) throw new Error('Source inventory is stale; regenerate it before committing.');
+} else if (phase === 3) {
+  const baseline='f66d6a22d6933a8b820abcddc56807fc43b9c80f';
+  const existing=new Set(execFileSync('git',['ls-tree','-r','--name-only',baseline],{encoding:'utf8'}).trim().split('\n'));
+  const modified=new Set(execFileSync('git',['diff','--name-only',baseline],{encoding:'utf8'}).trim().split('\n'));
+  entries=files.map(file=>({path:file,change:!existing.has(file)?'created':modified.has(file)?'modified':'retained'}));
+} else entries=files.map(file=>({path:file,change:retained.has(file)?'retained':original.has(file)?'modified':'created'}));
+if (!process.argv.includes('--check-only')) await writeFile(inventory,`${JSON.stringify({phase,files:entries},null,2)}\n`);
 let links = 0;
 for (const file of files.filter(file => file.endsWith('.md'))) {
   const source = await readFile(file, 'utf8');

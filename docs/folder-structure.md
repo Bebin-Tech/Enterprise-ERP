@@ -2,6 +2,8 @@
 
 The original directory skeleton was created in Phase 1; `structure.json` records those reserved directories, and empty directories do not persist in Git. Phase 2 adds `BebinEnterprise.slnx`, six backend projects, four test projects, React manifests/source, locks, a migration, Docker/Compose, scripts and CI. See the [Phase 2 file inventory](phase-2-files.json). Module directories remain reserved until their implementation phase.
 
+Phase 3 fills Identity, Authorization, Tenancy, authentication contracts, permission-domain policy, control/tenant migrations, React account pages/providers and security/browser tests. The current [Phase 3 source inventory](phase-3-files.json) is relative to baseline `f66d6a2`. Local initialization reconstructs reserved empty directories on a fresh clone.
+
 ```text
 /
   README.md

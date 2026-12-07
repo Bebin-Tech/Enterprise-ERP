@@ -1,5 +1,7 @@
 # Security, scalability and deployment design
 
+Phase 3 implementation evidence and current boundaries are in [implemented authentication](phase-3-authentication.md) and the [delivery report](phase-3-report.md). Design items below for files, accounting, Azure recovery, distributed limits and future workflows are not claimed as complete.
+
 Design requirements, not evidence that controls are implemented. Identity/tenant details are in `identity-and-permissions.md`; database enforcement is in `database-schema.md`.
 
 ## Threats and controls

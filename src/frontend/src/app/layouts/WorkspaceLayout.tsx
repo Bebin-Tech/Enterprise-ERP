@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { Activity, ChevronLeft, ChevronRight, Menu, PanelLeftClose, X } from 'lucide-react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useAuth } from '../../lib/auth/auth-context';
 
 export function WorkspaceLayout() {
+  const auth = useAuth();
+  const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   return (
@@ -40,6 +43,12 @@ export function WorkspaceLayout() {
             <Activity size={19} />
             <span>Workspace status</span>
           </NavLink>
+          {auth.account && (
+            <NavLink to="/account" onClick={() => setMobileOpen(false)}>
+              <Activity size={19} />
+              <span>Account & access</span>
+            </NavLink>
+          )}
         </nav>
         <div className="sidebar-bottom">
           <div className="workspace-label">
@@ -72,9 +81,13 @@ export function WorkspaceLayout() {
             </button>
             <span>Workspace</span>
             <ChevronRight size={13} />
-            <strong>Service status</strong>
+            <strong>
+              {location.pathname === '/account' ? 'Account & access' : 'Service status'}
+            </strong>
           </div>
-          <span className="platform-label">BEBIN ENTERPRISE</span>
+          <Link className="account-link" to={auth.account ? '/account' : '/auth/login'}>
+            {auth.account ? auth.account.email : 'Sign in'}
+          </Link>
         </header>
         <main id="main-content" tabIndex={-1}>
           <Outlet />

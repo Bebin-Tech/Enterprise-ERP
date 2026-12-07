@@ -2,10 +2,11 @@ using BebinEnterprise.Application.Abstractions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
+using BebinEnterprise.Infrastructure.Identity;
 
 namespace BebinEnterprise.Infrastructure.Persistence;
 
-public sealed class DatabaseReadiness(EnterpriseDbContext database, ILogger<DatabaseReadiness> logger) : IDatabaseReadiness
+public sealed class DatabaseReadiness(EnterpriseDbContext database, ILogger<DatabaseReadiness> logger, ControlDbContext control) : IDatabaseReadiness
 {
     public async Task<bool> IsReadyAsync(CancellationToken cancellationToken)
     {
@@ -17,6 +18,8 @@ public sealed class DatabaseReadiness(EnterpriseDbContext database, ILogger<Data
                 if ((await database.Database.GetPendingMigrationsAsync(cancellationToken)).Any()) return false;
                 // Also verifies schema access rather than accepting TCP connectivity alone.
                 _ = await database.InstallationRecords.AsNoTracking().AnyAsync(cancellationToken);
+                if ((await control.Database.GetPendingMigrationsAsync(cancellationToken)).Any()) return false;
+                _ = await control.Companies.AsNoTracking().AnyAsync(cancellationToken);
                 return true;
             }
             finally { await database.Database.CloseConnectionAsync(); }

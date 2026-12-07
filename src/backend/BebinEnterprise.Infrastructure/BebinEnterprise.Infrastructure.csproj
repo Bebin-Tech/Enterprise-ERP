@@ -1,5 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="MailKit" />
     <ProjectReference Include="../BebinEnterprise.Application/BebinEnterprise.Application.csproj" />
     <ProjectReference Include="../BebinEnterprise.Domain/BebinEnterprise.Domain.csproj" />
     <ProjectReference Include="../BebinEnterprise.Shared/BebinEnterprise.Shared.csproj" />

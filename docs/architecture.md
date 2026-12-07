@@ -1,5 +1,7 @@
 # Phase 1 architecture proposal
 
+Phase 3 implementation update: the application remains one modular monolith and one SQL database, with separate control/Identity and tenant EF contexts/runtime SQL principals to enforce a stronger boundary. The membership authentication graph is control-plane metadata; private business records belong in the RLS-protected tenant plane. See [implemented security decisions](phase-3-authentication.md) for the precise boundary and migration order; it supersedes the initial single-DbContext proposal below.
+
 ## Scope and assumptions
 
 BEBIN ENTERPRISE manages multiple companies, branches, departments, employees and business workflows. This phase designs all requested modules; implementation follows the seven specified phases. Approval of this proposal does not mean any module already exists.

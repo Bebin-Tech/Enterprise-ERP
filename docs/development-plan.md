@@ -28,14 +28,14 @@ Phase 1 historical handoff: design artifacts only, no database changes, document
 
 Exit: reproducible clean-machine restore/build, working local API/SPA/SQL connectivity and health checks. No mock auth bypass or business dashboard metrics. Schema only contains approved infrastructure prerequisites; data-bearing tenant tables arrive with enforced tenant isolation.
 
-## Phase 3 — authentication and tenant foundation
+## Phase 3 — authentication and tenant foundation (implemented and locally verified)
 
-- [ ] Identity verification/reset/MFA, company registration/invitation, controlled platform bootstrap and company activation/suspension.
-- [ ] Membership-scoped JWT, secure cookie refresh rotation, CSRF/Origin controls, session revocation and multi-company selection.
-- [ ] Company roles, explicit permission templates, scopes, resource handlers, authorization-version checks and escalation prevention.
-- [ ] TenantContext, EF filters, write validation, composite FKs, RLS/interceptors and separate platform store. Foundational audit/outbox/idempotency storage.
-- [ ] Build login/company-select/session UI connected to real endpoints. Validate session persistence by refresh cookie and no browser persistent token storage.
-- [ ] Integration tests for every auth state, token reuse race, platform/tenant separation, cross-company CRUD and pooled SQL context.
+- [x] Identity verification/reset/MFA, company registration/invitation, controlled platform bootstrap and company activation/suspension.
+- [x] Membership-scoped JWT, secure cookie refresh rotation, CSRF/Origin controls, session revocation and multi-company selection.
+- [x] Company roles, explicit permission templates, scopes, resource handlers, authorization-version checks and escalation prevention.
+- [x] TenantContext, EF filters, write validation, composite FKs, RLS/interceptors and separate platform store. Foundational audit/outbox/idempotency storage.
+- [x] Build login/company-select/session UI connected to real endpoints. Validate session persistence by refresh cookie and no browser persistent token storage.
+- [x] Integration tests for every auth state, token reuse race, platform/tenant separation, cross-company CRUD and pooled SQL context.
 
 Exit: two companies with realistic isolated fixtures cannot access one another via API, SQL runtime principal, query bypass, jobs or session selection. Suspended/revoked membership stops access. Auth flow tested in browser and API.
 

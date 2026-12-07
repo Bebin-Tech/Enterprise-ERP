@@ -39,7 +39,9 @@ jobs:
       - name: Build, test, lint and browser workflows
         shell: pwsh
         run: ./scripts/development/Verify.ps1
-      - name: Verify container builds
+      - name: Check source inventory and documentation
+        run: node scripts/development/inspect-repository.mjs --check-only
+      - name: Build deployment containers
         run: docker compose -f compose.yaml -f compose.app.yaml build
       - name: Stop ephemeral services
         if: always()

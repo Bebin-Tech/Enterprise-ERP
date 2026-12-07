@@ -1,5 +1,7 @@
 # Identity and granular authorization
 
+Phase 3 is implemented. This original policy proposal is retained for broader module planning; [implemented authentication](phase-3-authentication.md) records exact routes, active scopes, delegated template authority, separate SQL principals, refresh/CSRF/MFA behavior, local SMTP and remaining production requirements.
+
 ## Authentication lifecycle
 
 1. ASP.NET Core Identity owns global accounts, password hashing, verification, lockout, MFA and password reset. Do not implement a custom password store. Account existence is not disclosed by login/reset responses.

@@ -25,6 +25,9 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+  mailpit:
+    image: axllent/mailpit@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
+    ports: ["127.0.0.1:11025:1025", "127.0.0.1:18025:8025"]
 volumes:
   sql-data:
   redis-data:
